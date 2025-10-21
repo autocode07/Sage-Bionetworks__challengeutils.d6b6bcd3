@@ -199,9 +199,9 @@ class DiscussionApi:
         the given entity.
         https://rest-docs.synapse.org/rest/POST/entity/threadcounts.html
         """
-        entities = {'idList': entityid_list}
-        return self.syn.restPOST('/entity/threadcounts',
-                                 body=json.dumps(entities))
+        request_body = {'idList': entityid_list}
+        return self.syn.restPOST('/entity/threadcounts', 
+                                 body=json.dumps(request_body))
 
 
 def get_forum_threads(syn, ent, query_filter='EXCLUDE_DELETED',
