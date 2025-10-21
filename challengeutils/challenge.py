@@ -70,9 +70,9 @@ class ChallengeApi:
         if challengeid is not None:
             url = f"/challenge/{challengeid}"
         elif projectid is not None:
-            url = f"/entity/{projectid}/challenge"
-        else:
             raise ValueError("Must pass in `challengeid` or `projectid`")
+        else:
+            url = f"/entity/{projectid}/challenge"
 
         return Challenge(**self.syn.restGET(url))
 
